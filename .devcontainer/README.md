@@ -2,27 +2,28 @@
 
 This devcontainer sets up a Node-based environment tailored to the Copilot CLI exercises.
 
-What I changed for you
-- Pinned the GitHub CLI feature to a stable version in `.devcontainer/devcontainer.json`.
-- Added a best-effort setup script `.devcontainer/setup.sh` that attempts to install the GitHub Copilot CLI (`@github/copilot`) using npm. The script is non-fatal and will not stop container creation if installation fails.
-- Updated `postCreateCommand` to make the setup script executable and run it automatically on first container creation.
+What changed in this branch
+- Added a hardened, idempotent `.devcontainer/setup.sh` that:
+  - Logs to `/tmp/devcontainer-setup.log`.
+  - Attempts to install the GitHub Copilot CLI (`@github/copilot`) with retries and fallbacks.
+  - Uses a per-user npm prefix fallback and `--unsafe-perm` as needed.
+  - Is non-fatal — it won't break the container creation if the install fails.
+- `devcontainer.json` includes both `postCreateCommand` (initial run) and `postStartCommand` (runs on every start) to ensure the script runs when appropriate.
+- README updated with rebuild and troubleshooting steps.
 
-How to rebuild the devcontainer locally
-1. Open this repository in Visual Studio Code (with the Remote - Containers / Dev Containers extension installed).
-2. Press F1 → "Dev Containers: Rebuild Container" (or use the status bar prompt).
-3. Watch the build logs in the Dev Containers output panel.
+How to test locally
+1. Open this branch in VS Code (Dev Containers extension installed).
+2. Rebuild the container (F1 → Dev Containers: Rebuild Container).
+3. View logs in: View → Output → select "Dev Containers".
+4. After the container is running, check the setup log:
+   - cat /tmp/devcontainer-setup.log
+   - ls -l .devcontainer/setup.sh
+   - copilot --version || echo 'copilot not installed'
 
-If you see errors during rebuild
-- Copy the build logs (the output in the "Dev Containers" channel) and paste them here — I will help interpret and fix them.
-- Common issues:
-  - "npm ERR!" while installing global packages: try running the install command manually inside the running container and check permissions.
-  - Feature install failures: try changing the pinned `version` in `devcontainer.json` or remove `installDirectlyFromGitHubRelease` if it's not needed.
+If install fails
+- Paste the Dev Containers output and the contents of `/tmp/devcontainer-setup.log` here and I will diagnose.
+- Common fix for npm permission errors:
+  - npm install -g @github/copilot --unsafe-perm=true
+  - or use per-user npm prefix (the script attempts this as a fallback).
 
-Notes & recommendations
-- For reproducible builds, consider pinning the `mcr.microsoft.com/devcontainers/javascript-node` image to a more specific digest or tag.
-- If you prefer the setup script to run on every container start (not just creation), move the call into `postStartCommand` in `devcontainer.json`.
-
-If you'd like, I can also:
-- Create a branch + PR instead of committing to main
-- Test alternative pinned versions for the `github-cli` feature
-- Change `postCreateCommand` to run the setup script with more verbose logging
+If you want me to adjust the script (e.g., install via GitHub Releases or use apt), tell me which method you prefer and I’ll modify it.

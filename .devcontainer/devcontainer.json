@@ -34,7 +34,8 @@
       }
     }
   },
-  "postCreateCommand": "chmod +x .devcontainer/setup.sh 2>/dev/null || true && bash .devcontainer/setup.sh || true && echo '🚀 Welcome to the Copilot CLI Skills Exercise!' && echo '' && echo '📝 To install the standalone GitHub Copilot CLI (if the automated install fails):' && echo '   Run: npm install -g @github/copilot' && echo '' && echo '✔️ Setup script (if present) ran or was attempted.'",
+  "postCreateCommand": "chmod +x .devcontainer/setup.sh 2>/dev/null || true && bash .devcontainer/setup.sh || true && echo '🚀 Welcome to the Copilot CLI Skills Exercise!'",
+  "postStartCommand": "bash .devcontainer/setup.sh || true",
   "portsAttributes": {
     "3000": {
       "label": "Application",
