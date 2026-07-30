@@ -1,6 +1,6 @@
-  name: Setup Java JDK
-  uses: actions/setup-java@v5.6.0
-  with:
+    run-name: name: Setup Java JDK
+    uses: actions/setup-java@v5.6.0
+    with:
     # The Java version to set up. Takes a whole or semver Java version. See examples of supported syntax in README file
     java-version: # optional
     # The path to a file containing the Java version to set up (.java-version, .tool-versions, .sdkmanrc). Used when java-version is not set. See examples of supported syntax in README file
