@@ -16,40 +16,25 @@
       "settings": {
         "files.autoSave": "afterDelay",
         "workbench.statusBar.visible": false,
-        "workbench.sideBar.visible": false,
-        "workbench.panel.defaultLocation": "bottom",
-        "workbench.editor.showTabs": "none",
         "breadcrumbs.enabled": false,
         "editor.minimap.enabled": false,
         "workbench.startupEditor": "none",
-        "terminal.integrated.hideOnLastClosed": false,
-        "github.copilot.enable": {
-          "*": false
-        },
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.defaultLocation": "editor",
+        "terminal.integrated.showOnStartup": "always",
+        "workbench.editor.enablePreview": false,
+        "workbench.editor.closeOnFileDelete": true,
+        "window.openFilesInNewWindow": "off",
+        "github.copilot.enable": false,
         "github.copilot.editor.enableAutoCompletions": false,
-        "workbench.activityBar.location": "hidden",
-        "workbench.activityBar.visible": false,
-        "workbench.explorer.enabled": false,
         "github.copilot-chat.enable": false,
         "chat.disableAIFeatures": true,
         "chat.editor.show": false,
-        "workbench.panel.chat.view.enabled": false,
-        "terminal.integrated.defaultLocation": "editor",
-        "terminal.integrated.defaultProfile.linux": "bash",
-        "workbench.editor.enablePreview": false,
-        "workbench.editor.closeOnFileDelete": true,
-        "workbench.layoutControl.enabled": false,
-        "workbench.layoutControl.type": "hidden",
-        "workbench.panel.opensMaximized": "always",
-        "workbench.tips.enabled": false,
-        "window.openFilesInNewWindow": "off",
-        "terminal.integrated.automationProfile.linux": null,
-        "terminal.integrated.showOnStartup": "always"
+        "workbench.panel.chat.view.enabled": false
       }
     }
   },
-  "postCreateCommand": "echo '🚀 Welcome to the Copilot CLI Skills Exercise!' && echo '' && echo '📝 To install the standalone GitHub Copilot CLI:' && echo '   Run: npm install -g @github/copilot' && echo '' && echo '📝 Then start Copilot CLI by running:' && echo '   copilot' && echo '' && echo '📖 Open README.md to get started with the exercise!' && echo '' && npm install",
-  "onCreateCommand": "chmod +x .devcontainer/setup.sh 2>/dev/null || true",
+  "postCreateCommand": "chmod +x .devcontainer/setup.sh 2>/dev/null || true && echo '🚀 Welcome to the Copilot CLI Skills Exercise!' && echo '' && echo '📝 To install the standalone GitHub Copilot CLI:' && echo '   Run: npm install -g @github/copilot' && echo '' && echo '✔️ Setup script (if present) made executable.'",
   "portsAttributes": {
     "3000": {
       "label": "Application",
